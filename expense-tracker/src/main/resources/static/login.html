@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input, button {
+            margin: 5px 0;
+            padding: 8px;
+            width: 250px;
+        }
+        .box {
+            border: 1px solid #ccc;
+            padding: 20px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Login / Register</h2>
+
+<div class="box">
+    <h3>Register</h3>
+    <input id="regEmail" placeholder="Email">
+    <br>
+    <input id="regPass" type="password" placeholder="Password">
+    <br>
+    <button onclick="register()">Register</button>
+</div>
+
+<br>
+
+<div class="box">
+    <h3>Login</h3>
+    <input id="logEmail" placeholder="Email">
+    <br>
+    <input id="logPass" type="password" placeholder="Password">
+    <br>
+    <button onclick="login()">Login</button>
+</div>
+
+<p id="msg"></p>
+
+<script>
+    async function register() {
+        let data = {
+            email: document.getElementById("regEmail").value,
+            password: document.getElementById("regPass").value
+        };
+
+        let res = await fetch("http://localhost:8080/api/auth/register", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+
+        let result = await res.json();
+        document.getElementById("msg").innerText = "Registered successfully!";
+    }
+
+    async function login() {
+        let data = {
+            email: document.getElementById("logEmail").value,
+            password: document.getElementById("logPass").value
+        };
+
+        let res = await fetch("http://localhost:8080/api/auth/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+
+        let text = await res.text();
+
+        if (text === "Login successful") {
+            document.getElementById("msg").innerText = "Login successful! Redirecting...";
+            // ✅ Redirect to Expense Tracker page
+            setTimeout(() => {
+                window.location.href = "http://localhost:8080/index.html";
+            }, 1000);
+        } else {
+            document.getElementById("msg").innerText = text;
+        }
+    }
+
+</script>
+
+</body>
+</html>
